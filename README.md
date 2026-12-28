@@ -2,7 +2,7 @@
 
 A one-page booking site for a studio holiday rental in Heraklion, Crete, with a private roof garden and plunge pool.
 
-**Live:** https://dgamketelaars-star.github.io/crete-holidays/
+**Live demo:** https://dgamketelaars-star.github.io/heraklion-holiday-house/
 
 ## What's in it
 
@@ -20,7 +20,7 @@ React 18 · TypeScript · Vite · Tailwind CSS · react-day-picker · Radix Dial
 
 ```bash
 npm install
-npm run dev      # http://localhost:8080/crete-holidays/
+npm run dev      # http://localhost:8080/heraklion-holiday-house/
 npm run build    # production build in dist/
 ```
 
