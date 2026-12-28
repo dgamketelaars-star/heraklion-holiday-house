@@ -3,7 +3,8 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 export default defineConfig({
-  base: "/heraklion-holiday-house/",
+  // GitHub Pages serves the site from /<repo>/, Netlify from the root.
+  base: process.env.NETLIFY ? "/" : "/heraklion-holiday-house/",
   server: { port: 8080 },
   plugins: [react()],
   resolve: {
