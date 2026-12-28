@@ -68,7 +68,7 @@
 
 @layer components {
   .section { @apply py-20 md:py-28; }
-  .section-title { @apply font-display text-4xl font-semibold leading-[1.05] text-foreground md:text-5xl; }
+  .section-title { @apply font-display text-4xl font-semibold leading-[1.15] text-foreground md:text-5xl; }
   .section-lede { @apply mt-5 max-w-[60ch] leading-relaxed text-muted-foreground; }
 
   .btn {
