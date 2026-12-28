@@ -23,7 +23,7 @@ const App = () => {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg"
+        className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-sm bg-card px-4 py-3 text-sm shadow-lg focus:translate-y-0"
       >
         Skip to content
       </a>

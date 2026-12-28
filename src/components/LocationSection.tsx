@@ -14,7 +14,7 @@ const LocationSection = () => (
     <div className="container grid items-start gap-12 md:grid-cols-12">
       <div className="md:col-span-5">
         <h2 className="section-title">
-          Perfectly placed in <span className="font-normal italic">Heraklion</span>
+          Perfectly placed in <span className="italic">Heraklion</span>
         </h2>
         <p className="section-lede">
           A quiet neighbourhood, minutes from the city’s lively centre. Ancient history, tavernas and beaches are all

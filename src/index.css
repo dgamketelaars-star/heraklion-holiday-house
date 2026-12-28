@@ -128,11 +128,9 @@
 .cal .rdp-day.is-past { color: hsl(var(--muted-foreground) / 0.5); }
 .cal .rdp-day.is-booked {
   color: hsl(var(--muted-foreground));
-  background: repeating-linear-gradient(-45deg, hsl(var(--secondary)), hsl(var(--secondary)) 4px, hsl(var(--sand-dark) / 0.6) 4px, hsl(var(--sand-dark) / 0.6) 5px);
-  text-decoration: line-through; text-decoration-color: hsl(var(--muted-foreground) / 0.6);
+  background: hsl(var(--sand-dark) / 0.45);
+  text-decoration: line-through; text-decoration-color: hsl(var(--muted-foreground) / 0.7);
 }
 .cal .rdp-day_selected { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); border-radius: 0; }
 .cal .rdp-day_range_start, .cal .rdp-day_range_end { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-radius: 2px; }
-.cal .legend-swatch-booked {
-  background: repeating-linear-gradient(-45deg, hsl(var(--secondary)), hsl(var(--secondary)) 4px, hsl(var(--sand-dark)) 4px, hsl(var(--sand-dark)) 5px);
-}
+.cal .legend-swatch-booked { background: hsl(var(--sand-dark) / 0.45); }

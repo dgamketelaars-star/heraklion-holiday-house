@@ -12,7 +12,7 @@ const AboutSection = () => (
     <div className="container grid items-center gap-14 md:grid-cols-12 md:gap-10">
       <div className="md:col-span-5">
         <h2 className="section-title">
-          Your home in the heart of <span className="font-normal italic">Crete</span>
+          Your home in the heart of <span className="italic">Crete</span>
         </h2>
         <p className="section-lede">
           A beautifully renovated studio in Heraklion: bright, comfortable and finished with modern touches and a warm

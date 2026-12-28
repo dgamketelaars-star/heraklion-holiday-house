@@ -14,7 +14,7 @@ const FooterSection = () => (
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
         <div>
           <p className="font-display text-2xl font-semibold text-white">
-            Holiday House <span className="font-medium italic">&amp; Roof Garden</span>
+            Holiday House <span className="italic">&amp; Roof Garden</span>
           </p>
           <p className="mt-1 text-sm">Heraklion, Crete, Greece</p>
         </div>

@@ -16,7 +16,7 @@ const HeroSection = () => (
     <div className="container relative z-10 pb-12 pt-32 text-white md:pb-20">
       <p className="rise text-sm font-medium text-white/85 md:text-base">Heraklion, Crete</p>
       <h1 className="rise rise-1 mt-3 max-w-[14ch] font-display text-[clamp(2.75rem,8vw,5.75rem)] font-semibold leading-[0.95]">
-        Holiday House <span className="font-medium italic">&amp; Roof Garden</span>
+        Holiday House <span className="italic">&amp; Roof Garden</span>
       </h1>
       <p className="rise rise-2 mt-6 max-w-[46ch] text-lg font-light leading-relaxed text-white/90">
         A sun‑drenched studio with its own rooftop terrace and pool, a short walk from the heart of Heraklion.

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -25,6 +25,9 @@ const images = [
 const GallerySection = () => {
   const [index, setIndex] = useState<number | null>(null);
   const open = index !== null;
+  const tiles = useRef<(HTMLButtonElement | null)[]>([]);
+  const lastIndex = useRef(0);
+  if (index !== null) lastIndex.current = index;
 
   const step = useCallback(
     (dir: 1 | -1) => setIndex((i) => (i === null ? i : (i + dir + images.length) % images.length)),
@@ -53,6 +56,7 @@ const GallerySection = () => {
           {images.map((img, i) => (
             <li key={img.src} className={cn(i === 0 && "col-span-2 row-span-2", img.span)}>
               <button
+                ref={(el) => (tiles.current[i] = el)}
                 type="button"
                 onClick={() => setIndex(i)}
                 className="group relative block h-full w-full overflow-hidden rounded-sm"
@@ -79,6 +83,10 @@ const GallerySection = () => {
           <Dialog.Content
             className="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 outline-none md:p-10"
             aria-describedby={undefined}
+            onCloseAutoFocus={(e) => {
+              e.preventDefault();
+              tiles.current[lastIndex.current]?.focus();
+            }}
           >
             {index !== null && (
               <>

@@ -40,9 +40,9 @@ const Navbar = () => {
       <div className="container flex h-[var(--header-h)] items-center justify-between gap-6">
         <a
           href="#top"
-          className={cn("font-display text-xl font-semibold transition-colors", solid ? "text-foreground" : "text-white")}
+          className={cn("inline-block py-2 font-display text-xl font-semibold transition-colors", solid ? "text-foreground" : "text-white")}
         >
-          Holiday House <span className="font-medium italic">Heraklion</span>
+          Holiday House <span className="italic">Heraklion</span>
         </a>
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
