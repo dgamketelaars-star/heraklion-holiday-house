@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 39 33% 97%;
+    --foreground: 220 20% 18%;
+    --card: 0 0% 100%;
+    --primary: 195 60% 34%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 35 30% 92%;
+    --muted-foreground: 220 12% 40%;
+    --accent: 195 40% 90%;
+    --accent-foreground: 195 60% 24%;
+    --border: 35 20% 86%;
+    --ring: 195 60% 34%;
+    --destructive: 2 62% 44%;
+
+    --ocean-dark: 195 60% 26%;
+    --terracotta: 18 52% 50%;
+    --sand-dark: 35 25% 82%;
+
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Outfit", system-ui, sans-serif;
+    --header-h: 4.5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  * { @apply border-border; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    font-feature-settings: "ss01";
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  p { text-wrap: pretty; }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  input, select, textarea { caret-color: hsl(var(--primary)); accent-color: hsl(var(--primary)); }
+}
+
+@layer components {
+  .section { @apply py-20 md:py-28; }
+  .section-title { @apply font-display text-4xl font-semibold leading-[1.05] text-foreground md:text-5xl; }
+  .section-lede { @apply mt-5 max-w-[60ch] leading-relaxed text-muted-foreground; }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm px-7 text-sm font-medium tracking-wide transition-[background-color,color,box-shadow,transform] duration-200 ease-out active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary { @apply btn bg-primary text-primary-foreground hover:bg-ocean-dark; }
+  .btn-ghost-light { @apply btn text-white ring-1 ring-inset ring-white/60 hover:bg-white/10; }
+
+  .field-label { @apply mb-1.5 block text-sm font-medium text-foreground; }
+  .field {
+    @apply w-full rounded-sm border border-border bg-background px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted-foreground/80 hover:border-sand-dark focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 aria-[invalid=true]:border-destructive md:text-sm;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+/* Hero entrance: the one authored motion moment */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.rise { animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.rise-1 { animation-delay: 0.08s; }
+.rise-2 { animation-delay: 0.18s; }
+.rise-3 { animation-delay: 0.28s; }
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation-duration: 0.01s; animation-delay: 0s; }
+}
+
+/* Availability calendar (react-day-picker v8) */
+.cal { --cell: 2.75rem; }
+.cal .rdp-vhidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 380px) { .cal { --cell: 2.5rem; } }
+.cal .rdp-months { display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: center; }
+.cal .rdp-caption { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; min-height: 2.75rem; }
+.cal .rdp-caption_label { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+.cal .rdp-nav { display: flex; gap: 0.25rem; }
+.cal .rdp-nav_button {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 2px;
+  color: hsl(var(--foreground)); transition: background-color 0.15s;
+}
+.cal .rdp-nav_button:hover:not([disabled]) { background: hsl(var(--secondary)); }
+.cal .rdp-nav_button[disabled] { opacity: 0.3; }
+.cal .rdp-table { border-collapse: separate; border-spacing: 0 4px; }
+.cal .rdp-head_cell { width: var(--cell); height: 2rem; font-size: 0.75rem; font-weight: 500; color: hsl(var(--muted-foreground)); }
+.cal .rdp-cell { padding: 0; text-align: center; }
+.cal .rdp-day {
+  width: var(--cell); height: var(--cell); border-radius: 2px; font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums; color: hsl(var(--foreground)); transition: background-color 0.15s, color 0.15s;
+}
+.cal .rdp-day:hover:not([disabled]):not(.rdp-day_selected) { background: hsl(var(--accent)); }
+.cal .rdp-day_today:not(.rdp-day_selected) { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: hsl(var(--terracotta)); }
+.cal .rdp-day_outside { visibility: hidden; }
+.cal .rdp-day.is-past { color: hsl(var(--muted-foreground) / 0.5); }
+.cal .rdp-day.is-booked {
+  color: hsl(var(--muted-foreground));
+  background: repeating-linear-gradient(-45deg, hsl(var(--secondary)), hsl(var(--secondary)) 4px, hsl(var(--sand-dark) / 0.6) 4px, hsl(var(--sand-dark) / 0.6) 5px);
+  text-decoration: line-through; text-decoration-color: hsl(var(--muted-foreground) / 0.6);
+}
+.cal .rdp-day_selected { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); border-radius: 0; }
+.cal .rdp-day_range_start, .cal .rdp-day_range_end { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-radius: 2px; }
+.cal .legend-swatch-booked {
+  background: repeating-linear-gradient(-45deg, hsl(var(--secondary)), hsl(var(--secondary)) 4px, hsl(var(--sand-dark)) 4px, hsl(var(--sand-dark)) 5px);
+}
